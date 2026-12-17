@@ -257,6 +257,22 @@ def kill_current_worker() -> None:
         emit("worker_killed")
 
 
+def save_run_log(tag: str, prompt: str, out: str, rc) -> None:
+    """Full audit trail: prompt (truncated) + complete stdout per run."""
+    try:
+        log_dir = STATE_DIR / "logs" / date.today().isoformat()
+        log_dir.mkdir(parents=True, exist_ok=True)
+        stamp = datetime.now(timezone.utc).strftime("%H%M%S")
+        path = log_dir / f"{tag}-{stamp}.log"
+        path.write_text(
+            f"tag: {tag} | ts: {now()} | rc: {rc}\n"
+            f"{'=' * 60}\n\nPROMPT (first 3000 chars):\n{prompt[:3000]}\n\n"
+            f"{'=' * 60}\n\nOUTPUT (full):\n{out}",
+            encoding="utf-8")
+    except OSError:
+        pass  # logging must never kill the loop
+
+
 def memory_capture(kind: str, text: str, evidence: str = "") -> None:
     """Dogfood: every engine event becomes an episodic memory entry. Best-effort."""
     if not MEMORY_CLI.is_file():
@@ -296,6 +312,7 @@ def run_prompt(prompt: str, tag: str) -> str:
     finally:
         timer.cancel()
         CURRENT_PROC = None
+    save_run_log(tag, prompt, out, proc.returncode)
     emit("worker_done", tag=tag, rc=proc.returncode, tail=out[-400:])
     return out
 
@@ -343,14 +360,15 @@ def run_director() -> str | None:
 
 # ---- cycle ----------------------------------------------------------------------
 
-def cycle(max_workers: int | None = None, dry: bool = False) -> int:
-    if not acquire_lock():
+def cycle(max_workers: int | None = None, dry: bool = False, _skip_lock: bool = False) -> int:
+    if not _skip_lock and not acquire_lock():
         emit("skipped_locked")
         return 0
     try:
         return _cycle_inner(max_workers, dry)
     finally:
-        release_lock()
+        if not _skip_lock:
+            release_lock()
 
 
 def _cycle_inner(max_workers: int | None = None, dry: bool = False) -> int:
@@ -439,16 +457,24 @@ def main() -> None:
         print(f"cycle done: {n} worker(s)")
         return
     emit("loop_start", interval=CHECK_INTERVAL)
-    while True:
-        if STOP.is_file():
-            emit("loop_stopped")
-            STOP.unlink(missing_ok=True)
-            break
-        try:
-            cycle(max_workers=mw)
-        except Exception as e:  # the loop never dies silently
-            emit("loop_error", error=f"{type(e).__name__}: {e}")
-        time.sleep(CHECK_INTERVAL)
+    # El loop 24/7 retiene el lock TODA su vida: entre ciclos (sleep de 15 min)
+    # el panel debe ver que el engine vive y no relanzarlo (duplicado 17-dic).
+    if not acquire_lock():
+        emit("loop_already_running")
+        return
+    try:
+        while True:
+            if STOP.is_file():
+                emit("loop_stopped")
+                STOP.unlink(missing_ok=True)
+                break
+            try:
+                cycle(max_workers=mw, _skip_lock=True)
+            except Exception as e:  # the loop never dies silently
+                emit("loop_error", error=f"{type(e).__name__}: {e}")
+            time.sleep(CHECK_INTERVAL)
+    finally:
+        release_lock()
 
 
 if __name__ == "__main__":

@@ -48,12 +48,11 @@ def test_next_ready_community_cap():
 
 def test_next_ready_dep_blocked():
     s = {"api_today": 0, "github_budget": 25, "community_today": 0}
-    packets = osd.scan_packets()
-    by_id = {p["id"]: p for p in packets}
-    by_id["O-0005"]["deps"] = ["O-9999"]  # dep that will never be accepted
-    # O-0005 is skipped, but others are ready so next_ready still returns one
-    nxt = osd.next_ready(list(by_id.values()), s)
-    assert nxt is not None and nxt["id"] != "O-0005"
+    mk = lambda i, deps: {"id": i, "lane": "builder", "status": "ready",
+                          "deps": deps, "budget_api": 0, "title": i, "path": Path(i)}
+    packets = [mk("O-0100", ["O-9999"]), mk("O-0101", [])]
+    nxt = osd.next_ready(packets, s)
+    assert nxt is not None and nxt["id"] == "O-0101"  # the blocked one is skipped
 
 
 def test_memory_cli_dogfood(tmp_path):
