@@ -1,0 +1,8 @@
+feat: hanging_git detector + CI + flows/gitwrap.py scaffold (v0.2.0)
+
+- detector 7: network git (fetch/clone/pull/ls-remote) run bare in a shell
+  call, no timeout -> flow with the flows/gitwrap.py fix; commands already
+  wrapped in subprocess/timeout/gitwrap are excluded
+- flows/gitwrap.py scaffold: python subprocess wrapper, timeout=100, exit 124
+- CI: pytest matrix 3.10/3.11/3.12 + badges in README
+- __version__ 0.2.0; 3 new tests (positive, wrapped-negative, scaffold runs)

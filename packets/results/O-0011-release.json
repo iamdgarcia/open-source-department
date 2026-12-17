@@ -1,0 +1,7 @@
+{
+  "tag_name": "v0.2.0",
+  "name": "v0.2.0",
+  "body": "determinize v0.2.0\n\nNew detector, CI, and a version constant.\n\nhanging_git detector: flags network git commands (fetch, clone, pull, ls-remote) that run bare in a shell call with no timeout. A hung git transport pins an agent session for minutes; our own harness logged 3 such incidents in 2 days, and wrapping network git in a python subprocess with a timeout is now a permanent rule here. The deterministic fix ships with the scaffold: flows/gitwrap.py, a stdlib subprocess wrapper with a 100 second timeout that exits 124 on hang.\n\nCI: pytest runs on Python 3.10, 3.11 and 3.12 through GitHub Actions, with a badge in the README.\n\nVersion: the script now exposes __version__ = \"0.2.0\".\n\nRepo: https://github.com/iamdgarcia/determinize\n",
+  "draft": false,
+  "prerelease": false
+}
