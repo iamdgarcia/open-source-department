@@ -72,8 +72,21 @@ def load_state() -> dict:
             "github_budget": DEFAULT_GITHUB_BUDGET, "current": None}
 
 
+PANEL_FIELDS = ("budget", "github_budget")  # editados por el panel; el engine nunca los cambia
+
+
 def save_state(s: dict) -> None:
     STATE_DIR.mkdir(exist_ok=True)
+    # Preserva los campos del panel tal cual están en disco: una edición del
+    # panel a mitad de ciclo no se pierde con el save del engine (17-dic).
+    if STATE.is_file():
+        try:
+            disk = json.loads(STATE.read_text(encoding="utf-8"))
+            for k in PANEL_FIELDS:
+                if k in disk:
+                    s[k] = disk[k]
+        except (OSError, json.JSONDecodeError):
+            pass
     STATE.write_text(json.dumps(s, ensure_ascii=False, indent=1), encoding="utf-8")
 
 
@@ -257,6 +270,13 @@ def kill_current_worker() -> None:
         emit("worker_killed")
 
 
+def _live_log_path(tag: str) -> Path:
+    log_dir = STATE_DIR / "logs" / date.today().isoformat()
+    log_dir.mkdir(parents=True, exist_ok=True)
+    stamp = datetime.now(timezone.utc).strftime("%H%M%S")
+    return log_dir / f"{tag}-{stamp}.log"
+
+
 def save_run_log(tag: str, prompt: str, out: str, rc) -> None:
     """Full audit trail: prompt (truncated) + complete stdout per run."""
     try:
@@ -304,15 +324,29 @@ def run_prompt(prompt: str, tag: str) -> str:
     timer = threading.Timer(WORKER_TIMEOUT, proc.kill)
     timer.daemon = True
     timer.start()
+    # Live log: header + streaming line by line, para que el panel muestre
+    # EN QUE ESTA el worker en cada momento (mandato PI 17-dic).
     out = ""
+    lf = None
     try:
+        lf = _live_log_path(tag).open("w", encoding="utf-8")
+        lf.write(f"tag: {tag} | start: {now()} | pid: {proc.pid}\n")
+        lf.write(f"PROMPT (first 3000 chars):\n{prompt[:3000]}\n{'=' * 60}\nOUTPUT (live):\n")
+        lf.flush()
         for line in proc.stdout:
             out += line
+            lf.write(line)
+            lf.flush()
         proc.wait()
+        lf.write(f"\n{'=' * 60}\nEND rc: {proc.returncode} | {now()}\n")
     finally:
         timer.cancel()
         CURRENT_PROC = None
-    save_run_log(tag, prompt, out, proc.returncode)
+        if lf:
+            try:
+                lf.close()
+            except OSError:
+                pass
     emit("worker_done", tag=tag, rc=proc.returncode, tail=out[-400:])
     return out
 

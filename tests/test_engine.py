@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import importlib.util
+import json
 import sys
 from pathlib import Path
 
@@ -69,3 +70,15 @@ def test_lane_prompt_files_exist_with_result_line():
         text = (ROOT / "engine" / "lanes" / f"{lane}.md").read_text(encoding="utf-8")
         assert "{packet}" in text or lane == "director", f"{lane} missing packet placeholder"
         assert "PROHIBIDO editar" in text or "DIRECTOR" in text
+
+
+def test_save_state_preserves_panel_budgets():
+    # el panel edita budget/github_budget en vivo; el engine nunca los pisa
+    osd.STATE_DIR.mkdir(exist_ok=True)
+    osd.STATE.write_text(json.dumps({"day": "2026-12-17", "budget": 99, "github_budget": 42}), encoding="utf-8")
+    osd.save_state({"day": "2026-12-17", "workers_today": 1, "api_today": 3})
+    s = json.loads(osd.STATE.read_text(encoding="utf-8"))
+    assert s["budget"] == 99 and s["github_budget"] == 42
+    assert s["workers_today"] == 1
+    # limpieza: dejar el estado real
+    osd.STATE.unlink()
