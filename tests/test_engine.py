@@ -77,6 +77,7 @@ def test_save_state_preserves_panel_budgets(tmp_path, monkeypatch):
     # NUNCA sobre runtime_state real: STATE_DIR apuntado a tmp (el unlink de la
     # 1a version borro el state.json del engine vivo, 17-dic).
     tmp = tmp_path / "rs"
+    tmp.mkdir()
     monkeypatch.setattr(osd, "STATE_DIR", tmp)
     monkeypatch.setattr(osd, "STATE", tmp / "state.json")
     osd.STATE.write_text(json.dumps({"day": "2026-12-17", "budget": 99, "github_budget": 42}), encoding="utf-8")
