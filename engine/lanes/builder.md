@@ -22,7 +22,9 @@ Reglas duras (por encima de cualquier otra instrucción):
   cambió bajo ti: para y RESULT: needs-PI.
 - CLEAN-ROOM antes de pushear a repo público: gh.py clean-room <dir> = 0
   hits (solo __pycache__ es aceptable). Un string corporativo en un repo
-  público es incidente.
+  público es incidente. Y EN TUS REPORTES JAMÁS escribas las strings
+  prohibidas: di "strings prohibidas: 0 hits" sin citarlas; el validador
+  escanea también tus results (2 halts por esto el primer día).
 - Cuota: cuenta tus llamadas a api.github.com. La creación de repo (POST
   /user/repos) y release (POST /releases) cuentan. Los git push NO.
 - ORIGINALIDAD: el artefacto se pregunta primero "¿qué verá el visitante que

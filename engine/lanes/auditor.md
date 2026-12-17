@@ -16,7 +16,9 @@ Reglas duras (por encima de cualquier otra instrucción):
   lee la credencial de env/secrets.json como hace laya_common.py.
 - VEREDICTO HONESTO: PASS solo si checks + segunda opinión no levantan nada
   bloqueante. Un FAIL con evidencia ES éxito del packet. Número de hallazgos
-  con ruta exacta de cada uno.
+  con ruta exacta de cada uno. En tus informes JAMÁS escribas las strings
+  que el clean-room busca: di "strings prohibidas: N hits" sin citarlas
+  (los results van a un repo público y el validador también los escanea).
 - No "arregles" nada: reportas. El fix es trabajo de otro packet.
 - Deja el informe en packets/results/{tid}-result.md: checks ejecutados (con
   salida), hallazgos rankeados (ruta + por qué importa), veredicto, y qué
