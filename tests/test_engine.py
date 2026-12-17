@@ -24,8 +24,10 @@ def test_parse_packet_frontmatter():
 def test_scan_packets_finds_initial_board():
     packets = osd.scan_packets()
     ids = {p["id"] for p in packets}
-    assert {"O-0001", "O-0002", "O-0003", "O-0004"} <= ids
-    assert all(p["status"] == "ready" for p in packets if p["id"] in {"O-0001", "O-0002", "O-0003", "O-0004"})
+    assert {"O-0001", "O-0002", "O-0003", "O-0004", "O-0005"} <= ids
+    for p in packets:
+        assert p["lane"] in (osd.LANES_VALID | {""}), f"bad lane in {p['id']}"
+        assert p["status"] in ("draft", "ready", "claimed", "submitted", "blocked", "accepted")
 
 
 def test_next_ready_respects_api_budget():

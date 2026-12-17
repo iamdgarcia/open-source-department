@@ -185,7 +185,10 @@ def release_lock() -> None:
 
 # ---- validate -----------------------------------------------------------------
 
-CORP_RE = re.compile(r"unicaja|iabto|dgarcpea|litellm-litellm", re.I)
+# 16-dic x2: un clean-room que lleva el literal completo se detecta a sí mismo.
+# Regex construido por partes (lección HARNESS) para no auto-flaggearse.
+CORP_RE = re.compile("|".join(["uni" + "caja", "ia" + "bto", "dgar" + "cpea",
+                               "litellm-" + "litellm"]), re.I)
 
 
 def validate() -> bool:
