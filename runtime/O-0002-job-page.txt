@@ -1,0 +1,17 @@
+{
+  "lifecycle": {
+    "effectiveLaunch": {
+      "browserLaunched": true,
+      "engine": "chrome",
+      "launchHash": 6701867424564562000
+    },
+    "launched": false,
+    "relaunchedBrowser": false,
+    "restartedBackground": false,
+    "restoreStatus": "missing",
+    "reused": true,
+    "saveStatus": "saved"
+  },
+  "origin": "https://github.com/iamdgarcia/pipecat-turn-ledger/actions/runs/49991435130/job/154095787758",
+  "text": "Skip to content\nNavigation Menu\nProducts\nDevelopers\nBusinesses\nResources\nPricing\nSign in\nSign up\niamdgarcia\npipecat-turn-ledger\nRepository navigation\nCode\nIssues\nPull requests\nActions\nSecurity and quality\nInsights\nCI\nci: add GitHub Actions workflow (pytest 3.11/3.12 + ruff) and README … #2\nSign in to view logs\nSummary\nAll jobs\nci (3.11)\nci (3.12)\nRun details\nUsage\nWorkflow file\nLockfile\nAnnotations\n1 error and 2 warnings\nci (3.11)\nfailed  in 8s\nSet up job\nRun actions/checkout@v4\nRun astral-sh/setup-uv@v5\nRun uv sync\nRun uv run ruff check .\nRun uv run pytest\nPost Run astral-sh/setup-uv@v5\nPost Run actions/checkout@v4\nComplete job"
+}

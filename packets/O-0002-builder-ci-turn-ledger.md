@@ -2,7 +2,7 @@
 id: O-0002
 title: CI para pipecat-turn-ledger (GitHub Actions pytest + ruff)
 lane: builder
-status: claimed
+status: submitted
 objective: Anadir un workflow de CI (pytest 3.11/3.12 + ruff) al repo publico iamdgarcia/pipecat-turn-ledger, con badge en el README. Los tests ya existen (17) y pasan en local.
 inputs: clon local en ../prs/pipecat-turn-ledger (verificar git pull primero con subprocess timeout)
 outputs: .github/workflows/ci.yml + badge README + push a main + verificacion de que la corrida de CI empieza
@@ -14,3 +14,5 @@ dependencies:
 ---
 
 <!-- engine 2026-12-17T06:20:23Z: claimed by osd engine -->
+
+<!-- engine 2026-12-17T06:32:40Z: worker verdict: accepted api_used: 6 -->
