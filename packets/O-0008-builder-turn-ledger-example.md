@@ -10,7 +10,8 @@ write_scope: ../prs/pipecat-turn-ledger/, packets/results/
 out_of_scope: cambiar codigo del paquete (src/), publicar PyPI, tocar otros repos, key Neon obligatoria (queda como opcion con env var si el writer ya lo soporta)
 acceptance_criteria: python examples/demo.py corre offline y muestra metricas (turns, ttfb, barge-ins); pytest sigue en 17/17; push verificado (verify-remote) con identidades correctas (author y committer info@iamdgarcia.com)
 budget_api: 2
-dependencies: O-0002 (CI) deseable no bloqueante: si CI ya esta instalado, el push valida solo; si no, verificar pytest local
+dependencies: O-0002
 ---
 
+<!-- dependencies prosa original: (CI) deseable no bloqueante: si CI ya esta instalado, el push valida solo; si no, verificar pytest local -->
 <!-- seeded by scout O-0001 2026-12-17: hueco declarado en board.md prioridad 2, sin examples/ en el repo -->

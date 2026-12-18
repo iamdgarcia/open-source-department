@@ -8,9 +8,10 @@ inputs: hf/prs/livekit-agents-spike/ (boundary_detector.py, tests/test_boundary_
 outputs: paquete local hf/prs/livekit-plugins-boundary-interruption/ (pyproject.toml + livekit/plugins/boundary_interruption/{__init__.py,interruption.py} + tests/ + README basico con uso en AgentSession) + repo publico iamdgarcia/livekit-plugins-boundary-interruption creado y pusheado a main + result en packets/results/O-0010-result.md
 write_scope: ../prs/livekit-plugins-boundary-interruption/ (directorio nuevo), packets/results/
 out_of_scope: refinar la regla con audio (energia/duracion del solape, packet futuro), publicar en PyPI, abrir issues/discussions/PRs upstream o comentarios en comunidades (lane community), CI del repo nuevo (patron O-0002 en packet futuro), tocar turn-ledger, pi-memory-engine, determinize, engine/, runtime_state/ o cualquier otro repo
-acceptance_criteria: race-check documentado en el result con las 2 llamadas y el criterio de decision GO/NO-GO; pytest offline verde (7 del spike + >=1 nuevo de metrics) con la salida pegada en el result; import de livekit.plugins.boundary_interruption resuelve BoundaryInterruptionDetector contra el vendor 1.9.4; repo publico creado y verificado con 1 GET (full_name y private=false en la salida del result); git log --format="%an <%ae> | %cn <%ce>" en main muestra info@iamdgarcia.com en author Y committer; clean-room: 0 hits de unicaja, iabto, dgarcpea, litellm-litellm en el arbol pusheado; result con API_USED real y veredicto
+acceptance_criteria: race-check documentado en el result con las 2 llamadas y el criterio de decision GO/NO-GO; pytest offline verde (7 del spike + >=1 nuevo de metrics) con la salida pegada en el result; import de livekit.plugins.boundary_interruption resuelve BoundaryInterruptionDetector contra el vendor 1.9.4; repo publico creado y verificado con 1 GET (full_name y private=false en la salida del result); git log --format="%an <%ae> | %cn <%ce>" en main muestra info@iamdgarcia.com en author Y committer; clean-room: 0 hits de las 4 cadenas prohibidas (constante CORP_RE en engine/osd_loop.py) en el arbol pusheado; result con API_USED real y veredicto
 budget_api: 6
-dependencies: O-0006 (spike con GO, completado 17-dic)
+dependencies: O-0006
 ---
 
+<!-- dependencies prosa original: (spike con GO, completado 17-dic) -->
 <!-- seeded by director 2026-12-17: GO de O-0006 con next-step concreto; nadie ha tocado aun el carril; race-check barato primero -->
