@@ -2,7 +2,7 @@
 id: O-0029
 title: Anadir examples/demo.py offline al pi-memory-engine (vidriera del ciclo capture, recall, distill, audit, context; promote se queda con el humano)
 lane: builder
-status: claimed
+status: submitted
 objective: Board prioridad 1 (pi-memory-engine, adopcion): el repo vive de que un extraño entienda en un minuto lo que la herramienta hace, y hoy no tiene ninguna pieza ejecutable (9 ficheros trackeados, sin examples/, verificado hoy por el director). El precedente interno es O-0008: el demo offline de turn-ledger ensena con numeros y salidas reales; aqui falta lo mismo. Construir examples/demo.py, un script stdlib offline que corre el ciclo completo del engine contra un root de scratch en $TEMP (nunca el tree del repo): init, 3 captures kind lesson con evidence y tags (textos neutros en ingles, estilo del quickstart del README, cero contenido del department), recall con una query, distill (propone el draft en el scratch), audit (rot report: la leccion sin promote aparece como pendiente), y context --budget (brief final). El demo NO llama a promote y lo imprime: distill proposes, a human or a PI verifies. Ese gate es la caracteristica diferencial del producto (Why del README) y la vidriera debe exhibirla, no ocultarla. Sin tocar memory.py ni tests ni version.
 inputs: repo local hf/prs/pi-memory-engine (main = 8e2a498c4c4e, paridad con origin verificada hoy por el director con ls-remote, working tree clean; git pull via python subprocess timeout 100 antes de empezar); memory.py (363 lineas, 8 subcomandos offline: init/capture/recall/distill/promote/verify/audit/context, flag global --root, verificado hoy); README.md seccion Quickstart y The four stores (el guion base del demo sale de ahi); packets/results/O-0008-result.md (patron de demo offline con self-check asserts del house style); .github/workflows/ci.yml (pytest==9.1.1 pinned, python -m pytest tests/ -q desde root); board.md (prioridad 1 y reglas del department)
 outputs: examples/demo.py nuevo (offline, EXIT 0, asserts internos de self-check que hacen fallar el demo si su propia salida no cuadra); README.md con una seccion Example (offline) nueva arriba del pliegue de la tabla de stores, con el que-aprenderas (la memoria es markdown auditable y distill propone lo que el humano decide) y como correrlo; 1 commit en main con mensaje conventional + push verificado; result en packets/results/O-0029-result.md con la salida cruda pegada del run real del worker (los textos del demo salen del worker, no de este packet)
@@ -18,3 +18,5 @@ dependencies: O-0022
 <!-- engine: pending -->
 
 <!-- engine 2026-12-27T14:37:23Z: claimed by osd engine -->
+
+<!-- engine 2026-12-27T14:42:09Z: worker verdict: accepted api_used: 1 -->
