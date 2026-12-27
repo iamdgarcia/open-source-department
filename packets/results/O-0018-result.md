@@ -189,11 +189,11 @@ site-packages): baseline pre-cambio **8 passed**; post-cambio **8 passed, 1 warn
 
 ## Push, identidad y aterrizaje
 
-- Commit `11dce64d5005df43d34122b4aa55eff6a27aefc9` `sync: vendored scripts/memory.py from pi-memory-engine main 62dd6fd (O-0018: H-1/M-4/M-5/L-2)` con `-c user.email=info@iamdgarcia.com -c user.name="Daniel Garcia Peña"` explícitos.
-- `git log --format="%an <%ae> | %cn <%ce>"` → `Daniel Garcia Pena <info@iamdgarcia.com> | Daniel Garcia Pena <info@iamdgarcia.com>`.
-- Push subprocess timeout 100s, rc 0: `7bff811..11dce64 main -> main` (protocolo git/relay: no cuenta para cuota).
-- verify-remote (gh.py, git-based): `HEAD remoto: 11dce64d5005df43d34122b4aa55eff6a27aefc9 refs/heads/main` == sha local.
-- author-check (gh.py, 1 llamada API): `author: info@iamdgarcia.com | committer: info@iamdgarcia.com | OK`.
+- Commit sync `11dce64d5005df43d34122b4aa55eff6a27aefc9` `sync: vendored scripts/memory.py from pi-memory-engine main 62dd6fd (O-0018: H-1/M-4/M-5/L-2)` con `-c user.email=info@iamdgarcia.com` explícito; push `7bff811..11dce64 main -> main` subprocess timeout 100s rc 0; author-check remoto de ese sha: `author: info@iamdgarcia.com | committer: info@iamdgarcia.com | OK`.
+- Commit result `8dc89b1f09c0cea54cab4b7dfa22b5278641200f` `result: O-0018 push/clean-room evidence` (evidencias de aterrizaje y clean-room añadidas al result tras el primer push); push `11dce64..8dc89b1 main -> main` rc 0.
+- `git log --format="%an <%ae> | %cn <%ce>"` en ambos → author Y committer `info@iamdgarcia.com`.
+- verify-remote (gh.py, git-based) del HEAD final: `HEAD remoto: 8dc89b1f09c0cea54cab4b7dfa22b5278641200f refs/heads/main` == sha local.
+- author-check (gh.py, API) del HEAD final: `author: info@iamdgarcia.com | committer: info@iamdgarcia.com | OK`.
 
 ## Clean-room
 
@@ -208,11 +208,11 @@ BORRADO al terminar (no existe, nunca trackeado);
 
 ## Cuota API (real)
 
-- author-check: 1
+- author-check: 2 (uno por commit pusheado: 11dce64 y 8dc89b1)
 - verify-remote, ls-remote, push: 0 (protocolo git/relay)
 - CI: este repo NO tiene workflows (.github/workflows vacío, verificado por el director): no hay
   GETs de actions que contar.
-- **Total: 1 de 3 presupuestadas.**
+- **Total: 2 de 3 presupuestadas.**
 
 ## Qué falta (fuera de alcance por diseño del packet)
 
@@ -225,4 +225,4 @@ BORRADO al terminar (no existe, nunca trackeado);
 - Sin CI en este repo: la verificación post-push aquí es author-check + verify-remote (sin runs).
 
 RESULT: accepted
-API_USED: 1
+API_USED: 2
