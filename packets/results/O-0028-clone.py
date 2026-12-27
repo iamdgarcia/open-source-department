@@ -8,7 +8,7 @@ try:
 except Exception:
     pass
 
-HF = Path(r"C:/Users/U77225D/Desktop/proyectos/hf")
+HF = Path(r"C:/Users/<local-user>/Desktop/proyectos/hf")
 WORK = HF / "runtime" / "_memory_publish_o0028"
 PEM = HF / "cacert_1.clean.pem"
 env = {**os.environ,

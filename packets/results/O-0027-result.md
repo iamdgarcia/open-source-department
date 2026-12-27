@@ -12,12 +12,12 @@
 2. **Rerun del CLI sobre el fixture intacto** (`examples/fixture_session.jsonl`,
    sha256 `38ea65c67c429d4d2af0857dccb4d768cc0ffa437ec25b41128bd15cb8c3637f`, 16 líneas,
    solo lectura, sin tocar): `--out` a scratch en $TEMP
-   (`C:\Users\U77225D\AppData\Local\Temp\determinize-O-0027`, nunca al árbol del repo).
+   (`C:\Users\<local-user>\AppData\Local\Temp\determinize-O-0027`, nunca al árbol del repo).
    Salida cruda de consola del run del worker:
 
    ```
    [ok] fixture_session.jsonl: 5 flows, ~413 tokens waste
-   [ok] report -> C:\Users\U77225D\AppData\Local\Temp\determinize-O-0027/report.md
+   [ok] report -> C:\Users\<local-user>\AppData\Local\Temp\determinize-O-0027/report.md
    ```
 
    Reproduce el pre-check del director (5 flows, ~413 tokens, hanging_git incluido):
