@@ -233,7 +233,7 @@ borrar 1 draft -> cuarto distill re-propone EXACTAMENTE esa entrada (camino de r
 
 ```
 $ python examples/demo.py   (desde el root del repo)
-Scratch root: C:\Users\U77225D\AppData\Local\Temp\pi-memory-demo-qplvi70r
+Scratch root: C:\Users\<local-user>\AppData\Local\Temp\pi-memory-demo-qplvi70r
 ... (init, 3 captures 8df87d/399dee/b4d85c, recall ok, distill -> 3 drafts
 d70c5e/998fbe/efc4aa, audit 3 pending, context brief 82 words <= 400 tokens)
 DEMO_EXIT=0
