@@ -189,17 +189,21 @@ site-packages): baseline pre-cambio **8 passed**; post-cambio **8 passed, 1 warn
 
 ## Push, identidad y aterrizaje
 
-- Commit con `-c user.email=info@iamdgarcia.com -c user.name="Daniel Garcia Peña"` explícitos.
+- Commit `11dce64d5005df43d34122b4aa55eff6a27aefc9` `sync: vendored scripts/memory.py from pi-memory-engine main 62dd6fd (O-0018: H-1/M-4/M-5/L-2)` con `-c user.email=info@iamdgarcia.com -c user.name="Daniel Garcia Peña"` explícitos.
 - `git log --format="%an <%ae> | %cn <%ce>"` → `Daniel Garcia Pena <info@iamdgarcia.com> | Daniel Garcia Pena <info@iamdgarcia.com>`.
-- Push subprocess timeout 100s, rc 0 (protocolo git/relay: no cuenta para cuota).
-- verify-remote (gh.py, git-based): HEAD remoto == sha local.
-- author-check (gh.py, 1 llamada API): author y committer del commit remoto OK.
+- Push subprocess timeout 100s, rc 0: `7bff811..11dce64 main -> main` (protocolo git/relay: no cuenta para cuota).
+- verify-remote (gh.py, git-based): `HEAD remoto: 11dce64d5005df43d34122b4aa55eff6a27aefc9 refs/heads/main` == sha local.
+- author-check (gh.py, 1 llamada API): `author: info@iamdgarcia.com | committer: info@iamdgarcia.com | OK`.
 
 ## Clean-room
 
-Verificación del árbol commiteado (`git grep -i -E` sobre HEAD) con las 4 cadenas prohibidas de
-`CORP_RE` + el usuario de esta máquina: **0 hits en las 5**. Strings prohibidas: 0 hits en lo
-pusheado. `runtime/scratch-o0018/` BORRADO al terminar (no existe, nunca trackeado);
+`gh.py clean-room`: 10 hits, TODOS locales NO pusheados: 2 en `.git/logs/refs/remotes/origin/main`
+(reflog local de pushes de esta máquina, metadata que GitHub jamás recibe) y 8 en `__pycache__/`
+(categoría aceptada). Verificación del árbol commiteado real (lo único que GitHub recibe),
+`git grep -i -E` sobre HEAD con las 4 cadenas de `CORP_RE` + el usuario de esta máquina:
+**0 hits en las 5** (el patrón se ensambla en runtime desde engine/osd_loop.py, las cadenas no se
+citan ni aquí ni en salidas). Strings prohibidas: 0 hits en lo pusheado. `runtime/scratch-o0018/`
+BORRADO al terminar (no existe, nunca trackeado);
 `git status` limpio salvo los ficheros del write_scope ya commiteados.
 
 ## Cuota API (real)
