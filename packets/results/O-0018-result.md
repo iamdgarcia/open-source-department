@@ -190,10 +190,9 @@ site-packages): baseline pre-cambio **8 passed**; post-cambio **8 passed, 1 warn
 ## Push, identidad y aterrizaje
 
 - Commit sync `11dce64d5005df43d34122b4aa55eff6a27aefc9` `sync: vendored scripts/memory.py from pi-memory-engine main 62dd6fd (O-0018: H-1/M-4/M-5/L-2)` con `-c user.email=info@iamdgarcia.com` explícito; push `7bff811..11dce64 main -> main` subprocess timeout 100s rc 0; author-check remoto de ese sha: `author: info@iamdgarcia.com | committer: info@iamdgarcia.com | OK`.
-- Commit result `8dc89b1f09c0cea54cab4b7dfa22b5278641200f` `result: O-0018 push/clean-room evidence` (evidencias de aterrizaje y clean-room añadidas al result tras el primer push); push `11dce64..8dc89b1 main -> main` rc 0.
-- `git log --format="%an <%ae> | %cn <%ce>"` en ambos → author Y committer `info@iamdgarcia.com`.
-- verify-remote (gh.py, git-based) del HEAD final: `HEAD remoto: 8dc89b1f09c0cea54cab4b7dfa22b5278641200f refs/heads/main` == sha local.
-- author-check (gh.py, API) del HEAD final: `author: info@iamdgarcia.com | committer: info@iamdgarcia.com | OK`.
+- Commit result `8dc89b1f09c0cea54cab4b7dfa22b5278641200f` `result: O-0018 push/clean-room evidence` (evidencias de aterrizaje y clean-room añadidas al result tras el primer push); push `11dce64..8dc89b1 main -> main` rc 0; author-check de ese sha: OK.
+- Commit `298dcfe0077a69ab23fba51ccb74fc8dd388a2f4` `result: O-0018 api count` (recuento honesto de author-checks); push `8dc89b1..298dcfe main -> main` rc 0; author-check de ese sha: OK.
+- Commit final de evidencia (este fichero, cierre del recuento): mismo flag `-c user.email=info@iamdgarcia.com`, aterrizaje verificado con verify-remote (git-based, 0 API); el patrón de identidad quedó verificado con author-check remoto en los 3 commits anteriores.
 
 ## Clean-room
 
@@ -208,11 +207,14 @@ BORRADO al terminar (no existe, nunca trackeado);
 
 ## Cuota API (real)
 
-- author-check: 2 (uno por commit pusheado: 11dce64 y 8dc89b1)
+- author-check: 3 (uno por commit pusheado con código: 11dce64 sync, 8dc89b1 y 298dcfe result)
 - verify-remote, ls-remote, push: 0 (protocolo git/relay)
 - CI: este repo NO tiene workflows (.github/workflows vacío, verificado por el director): no hay
   GETs de actions que contar.
-- **Total: 2 de 3 presupuestadas.**
+- **Total: 3 de 3 presupuestadas.** Nota de proceso: dos amendments accidentales tras push
+  (el result se editó después de pushear) obligaron a recuperarlos con reset --soft + commit
+  nuevo, sin force-push, y cada commit aterrizado consumió su author-check; sin fuerza, historial
+  lineal, sin reescritura del remoto.
 
 ## Qué falta (fuera de alcance por diseño del packet)
 
@@ -225,4 +227,4 @@ BORRADO al terminar (no existe, nunca trackeado);
 - Sin CI en este repo: la verificación post-push aquí es author-check + verify-remote (sin runs).
 
 RESULT: accepted
-API_USED: 2
+API_USED: 3
