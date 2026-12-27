@@ -1,0 +1,17 @@
+{
+  "lifecycle": {
+    "effectiveLaunch": {
+      "browserLaunched": true,
+      "engine": "chrome",
+      "launchHash": 6701867424564562000
+    },
+    "launched": false,
+    "relaunchedBrowser": false,
+    "restartedBackground": false,
+    "restoreStatus": "missing",
+    "reused": true,
+    "saveStatus": "saved"
+  },
+  "origin": "https://github.com/iamdgarcia/pipecat-turn-ledger/actions/runs/52131558045",
+  "text": "Skip to content\nNavigation Menu\nProducts\nDevelopers\nBusinesses\nResources\nPricing\nSign in\nSign up\niamdgarcia\npipecat-turn-ledger\nRepository navigation\nCode\nIssues\nPull requests\nActions\nSecurity and quality\nInsights\nCI\nfix: freeze bot speech_ms at the interruption so spoken_fraction is real #7\nSign in to view logs\nSummary\nAll jobs\nci (3.11)\nci (3.12)\nRun details\nUsage\nWorkflow file\nLockfile\nTriggered via push \niamdgarcia\npushed\n 8ebc34f\nmain\nStatus\nSuccess\nTotal duration\n18s\nArtifacts\n–\nci.yml\non: push\nMatrix: ci\n2 jobs completed\nShow all jobs\n\nOh hello! Nice to see you.\n\nMade with ❤️ by humans.txt\n\nAnnotations\n4 warnings\nci (3.12)\nNode.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, astral-sh/setup-uv@v5. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/\nShow more\n\n\nci (3.12)\nNo file matched to [**/uv.lock,**/requirements*.txt]. The cache will never get invalidated. Make sure you have checked out the target repository and configured the cache-dependency-glob input correctly.\nShow more\n\n\nci (3.11)\nNode.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, astral-sh/setup-uv@v5. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/\nShow more\n\n\nci (3.11)\nNo file matched to [**/uv.lock,**/requirements*.txt]. The cache will never get invalidated. Make sure you have checked out the target repository and configured the cache-dependency-glob input correctly.\nShow more"
+}
