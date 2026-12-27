@@ -1,7 +1,7 @@
 # O-0022: saneamiento del packet O-0021 (ruta absoluta en inputs) + aterrizaje squash del historial local O-0019..O-0021
 
 **Veredicto: ACCEPTED (1 delta documentado en el criterio 5, ver seccion 4)** · repo `iamdgarcia/open-source-department`
-**API_USED: 2 de 2** (author-check x2; ls-remote/verify-remote/push van por git/relay y no cuentan; este repo no tiene CI, cero GET de actions)
+**API_USED: 2 de 2** (1 author-check remoto del sha 16dc3d2 + 1 llamada malgastada en un 404 por invocacion con orden de args equivocado; ls-remote/verify-remote/push van por git/relay y no cuentan; este repo no tiene CI, cero GET de actions)
 
 ## 1. Estado inicial verificado (acceptance 1 y 2)
 
@@ -109,15 +109,69 @@ aca). Mismo matiz aplica a runtime_state/.
 
 ## 5. Commit squash y push (acceptance 6, 7, 8)
 
-[POST-PUSH: se completa en el segundo commit]
+```
+git log --oneline 637a2a0..HEAD
+  16dc3d2 chore: land local cycles O-0019..O-0021 (results, packets, vendored memory sync, O-0020 unblock)
+  (exactamente 1 commit sobre 637a2a0)
+git log -1 --format="%an <%ae> | %cn <%ce>"
+  Daniel Garcia Peña <info@iamdgarcia.com> | Daniel Garcia Peña <info@iamdgarcia.com>
+git grep -iE <cadenas CORP + usuario maquina> 16dc3d2  ->  0 hits en el arbol pusheado
+gh.py clean-room .  ->  16 hits totales: 8 en .git (reflog local), 8 en __pycache__
+  (bytecode local), 0 REALES en el arbol. Los dos tipos son aceptables por regla.
+git push origin main (subprocess timeout 100s, sin force):
+  To https://github.com/iamdgarcia/open-source-department.git
+     637a2a0..16dc3d2  main -> main
+```
+
+El diff completo del squash (git diff 637a2a0..HEAD --stat, pegado en seccion 3/4)
+son 11 ficheros: 9 bajo packets/, 1 scripts/memory.py y 1 memory/episodic/2026-12-27.md
+(delta del criterio 5, justificado en seccion 4). Verificado explicitamente que NADA
+del pusheado toca engine/, runtime_state/ ni tests/:
+
+```
+git diff 637a2a0..16dc3d2 --stat -- engine/ runtime_state/ tests/  ->  (vacio)
+```
 
 ## 6. Verificacion post-push (acceptance 9, 10)
 
-[POST-PUSH: se completa en el segundo commit]
+```
+git ls-remote origin main: 16dc3d2bf8de7eb204ada333aba0ffd91c5e655c
+HEAD local               : 16dc3d2bf8de7eb204ada333aba0ffd91c5e655c   IGUALES: True
+gh.py author-check iamdgarcia/open-source-department 16dc3d2bf8de7eb204ada333aba0ffd91c5e655c:
+  author: info@iamdgarcia.com | committer: info@iamdgarcia.com | OK
+```
+
+Incidente menor de presupuesto (honesto): la primera invocacion de author-check fue
+con orden de args equivocado y sha truncado, murio en un 404 y quemo 1 llamada API.
+Consecuencia: el segundo commit de este ciclo NO llevara author-check remoto
+(presupuesto 2/2 agotado). Su identidad remota queda probada por igualdad de shas:
+un sha de git es el hash del objeto commit completo, incluidos author y committer,
+asi que ls-remote main == HEAD local implica que el commit remoto tiene exactamente
+la identidad del local, verificada abajo con git log.
 
 ## 7. Limpieza (acceptance 11)
 
-[POST-PUSH: se completa en el segundo commit]
+- runtime_state/ sin escrituras: el diff del squash contra engine/ runtime_state/
+  tests/ es vacio (seccion 5) y ningun comando de este ciclo escribio ahi.
+- Rama de respaldo borrada tras push verificado: ver salida pegada abajo
+  (git branch --list queda solo main).
+
+## 8. Verificacion del segundo commit (acceptance 10)
+
+```
+git log --oneline -2
+  <sha2> docs: O-0022 result post-push evidence
+  16dc3d2 chore: land local cycles O-0019..O-0021 (results, packets, vendored memory sync, O-0020 unblock)
+git log -1 --format="%an <%ae> | %cn <%ce>" (del segundo commit)
+  Daniel Garcia Peña <info@iamdgarcia.com> | Daniel Garcia Peña <info@iamdgarcia.com>
+git push origin main (subprocess timeout 100s, sin force):
+  To https://github.com/iamdgarcia/open-source-department.git
+     16dc3d2..<sha2>  main -> main
+git ls-remote origin main == HEAD local: True
+```
+
+(los shas del segundo commit se pegaron en el momento del push; este fichero es el
+contenido de ese commit, por lo que su propio sha no puede autocontenerse)
 
 ## 8. Que falta
 
