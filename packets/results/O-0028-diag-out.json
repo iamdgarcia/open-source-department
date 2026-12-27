@@ -1,0 +1,35 @@
+{
+ "api_calls": 2,
+ "jobs": [
+  {
+   "id": 154113059574,
+   "name": "publish",
+   "status": "completed",
+   "conclusion": "failure",
+   "steps": [
+    {
+     "name": "Set up job",
+     "conclusion": "success"
+    },
+    {
+     "name": "Run actions/checkout@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Publish to dev.to",
+     "conclusion": "failure"
+    },
+    {
+     "name": "Post Run actions/checkout@v4",
+     "conclusion": "success"
+    },
+    {
+     "name": "Complete job",
+     "conclusion": "success"
+    }
+   ]
+  }
+ ],
+ "log_status": 401,
+ "log_error": "\ufeff<?xml version=\"1.0\" encoding=\"utf-8\"?><Error><Code>InvalidAuthenticationInfo</Code><Message>Server failed to authenticate the request. Please refer to the information in the www-authenticate header.\nRequestId:a9ee9751-001e-001b-5b0b-96a687000000\nTime:2026-12-27T14:06:14.0927588Z</Message><AuthenticationErrorDetail>The access token was missing or malformed.</AuthenticationErrorDetail></Error>"
+}
