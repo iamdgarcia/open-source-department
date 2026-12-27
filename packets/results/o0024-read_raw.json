@@ -1,0 +1,27 @@
+STATUS 200
+{
+ "data": {
+  "repository": {
+   "discussion": {
+    "id": "D_kwDOMneZ984AslJu",
+    "number": 14562,
+    "title": "Goose Owner: does a passing check still count after an uncommitted edit?",
+    "createdAt": "2026-12-26T13:11:31Z",
+    "updatedAt": "2026-12-26T13:11:31Z",
+    "closed": false,
+    "upvoteCount": 1,
+    "category": {
+     "name": "Show and tell"
+    },
+    "author": {
+     "login": "oleg-koval"
+    },
+    "body": "I built [Goose Owner](https://github.com/oleg-koval/goose-owner), an independent macOS profile for Goose CLI, because I wanted to answer one question when resuming a session: **does the last passing check still describe this checkout?**\n\nIn this demo, a check confirms that `status.txt` contains `ready`. I change it to `draft` without making a commit. The task still says `DELIVERED`, but its receipt flips from `current: true` to `current: false` and exits 1. That means the earlier evidence is stale. The test hasn't run again.\n\n![A passing check becomes stale after one uncommitted edit](https://oleg-koval.github.io/goose-owner/assets/receipt.gif)\n\n[Step through the snapshots](https://oleg-koval.github.io/goose-owner/#snapshots) or unpack the [v0.1.0 release ZIP](https://github.com/oleg-koval/goose-owner/releases/tag/v0.1.0) and run `/usr/bin/python3 tools/demo.py` in the extracted folder on macOS with Git. The demo creates temporary repositories and needs no model account or profile installation.\n\nThe fingerprint includes HEAD, staged and unstaged changes, and non-ignored untracked files. It's deliberately conservative: a README edit can make a unit-test receipt stale, while a change to an ignored environment file can go unnoticed.\n\nWhen picking up a Goose session, would you want a warning for that README edit, or would you rather specify which paths matter for each check?\n",
+    "comments": {
+     "totalCount": 0,
+     "nodes": []
+    }
+   }
+  }
+ }
+}

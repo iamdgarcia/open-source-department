@@ -1,0 +1,1 @@
+query { repository(owner: "aaif-goose", name: "goose") { discussion(number: 14562) { comments(first: 5) { totalCount nodes { databaseId author { login } createdAt body } } } } }

@@ -1,0 +1,22 @@
+STATUS 200
+{
+ "data": {
+  "repository": {
+   "discussion": {
+    "comments": {
+     "totalCount": 1,
+     "nodes": [
+      {
+       "databaseId": 20800108,
+       "author": {
+        "login": "iamdgarcia"
+       },
+       "createdAt": "2026-12-27T13:39:52Z",
+       "body": "The stale-receipt problem is the right one to chase, and my answer to your closing question is: warn by default, let people carve out paths later. In the audits we run on our own agent pool, the expensive failures were never a model lying about a passing test, they were claims accepted without re-verification against the actual workspace. A conservative fingerprint that flips on a README edit is annoying exactly once, while the opposite failure costs a whole session.\n\nLast month we audited every dangling branch in one of our repos to decide which deserved a PR. The answer was zero. The best case was a fix branch whose commit was already on main, merged through an earlier PR, byte-identical across the 5 files it touched. Nothing failed a test, the branch looked fine, and the agent had reported done. Only a diff against main showed it had already shipped. Same shape as your receipt: the claim was true once, the tree moved, and nothing re-anchored the evidence to the new state.\n\nWe ended up building that reflex into our own memory tool: every captured claim carries an evidence path or command, and a verify step re-runs it against disk before the claim gets promoted, with an audit pass that flags evidence gone stale. It anchors claims, not checks, so it catches less than your per-check fingerprint, but the direction is the same: evidence has to be re-checkable, not just recorded. I have not run goose itself, so I will not guess where the fingerprint belongs in its session flow. If you add the path-scoping you mention, I would still keep the conservative default underneath it."
+      }
+     ]
+    }
+   }
+  }
+ }
+}

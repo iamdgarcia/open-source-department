@@ -1,0 +1,13 @@
+STATUS 200
+{
+ "data": {
+  "addDiscussionComment": {
+   "comment": {
+    "id": "DC_kwDOMneZ984BPWJs",
+    "databaseId": 20800108,
+    "url": "https://github.com/aaif-goose/goose/discussions/14562#discussioncomment-20800108",
+    "createdAt": "2026-12-27T13:39:52Z"
+   }
+  }
+ }
+}
