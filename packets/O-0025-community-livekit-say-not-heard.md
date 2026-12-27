@@ -2,7 +2,7 @@
 id: O-0025
 title: Comentario tecnico en livekit/agents #9427 (evento "el agente tiene algo que decir pero el usuario no lo oye") con experiencia propia verificable
 lane: community
-status: claimed
+status: submitted
 objective: rachaelghorbani abrio el 22-dic el enhancement "Emit an event when the agent has something to say but the user isn't hearing it" (0 comentarios, sin assignee, 0 PRs xref). Comentar con opinion tecnica basada en nuestros instrumentos: el boundary plugin para pipecat (O-0010/O-0014/O-0015, senal separada de accion, patron UserIdleController, CI verde), thinking-backchannel, y las vistas del turn-ledger (ttfb, barge-ins): la distancia entre lo que el agente envio y lo que el usuario realmente oyó es medible frame a frame, y el valor del evento depende de que el payload distinga frames enviados de audio reproducido. Opinion con postura, tono ingeniero, cero bot-speak; el worker lee el issue completo antes de redactar.
 inputs: packets/results/O-0023-result.md (claim-check de hoy); packets/results/O-0010-result.md, O-0014-result.md y O-0015-result.md (boundary plugin: que medimos y como); release livekit-agents 1.9.4 custom interruption detectors (contexto de hooks, ../../runtime/recon_2026-12-17.md y recon_2026-12-24.md); ESTILO.md v2.1
 outputs: 1 comentario en https://github.com/livekit/agents/issues/9427 + registro en packets/results/O-0025-result.md (id del comentario y verificacion)
@@ -18,3 +18,5 @@ dependencies: O-0023
 <!-- engine: pending -->
 
 <!-- engine 2026-12-27T13:40:18Z: claimed by osd engine -->
+
+<!-- engine 2026-12-27T13:42:06Z: worker verdict: accepted api_used: 3 -->
